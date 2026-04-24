@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Smart 3-Phase Power Monitoring and Automatic Phase Selector using ESP32 — Professional IoT Project Showcase"/>
+  <title>Smart 3-Phase Power Monitor | ESP32 IoT Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">
+      <i class="fas fa-bolt"></i>
+      <span>PowerSense<span class="accent">ESP</span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#components">Components</a></li>
+      <li><a href="#output">Output</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="grid-overlay"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-microchip"></i> ESP32 · IoT · Power Electronics</div>
+    <h1 class="hero-title">Smart 3-Phase<br/><span class="gradient-text">Power Monitoring</span><br/>&amp; Phase Selector</h1>
+    <p class="hero-tagline">Real-Time Smart Power Monitoring &amp; Intelligent Phase Selection</p>
+    <p class="hero-desc">An ESP32-based embedded system that monitors three-phase electrical power in real-time, intelligently selects the optimal phase, and displays live metrics — eliminating manual switching and preventing system failures.</p>
+    <div class="hero-actions">
+      <a href="#output" class="btn-primary"><i class="fas fa-eye"></i> View System Output</a>
+      <a href="#about" class="btn-outline"><i class="fas fa-compass"></i> Explore Project</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-val">3</span><span class="stat-lbl">Phases Monitored</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-val">221.7W</span><span class="stat-lbl">Total Power</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-val">ESP32</span><span class="stat-lbl">Microcontroller</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="phase-ring">
+      <div class="ring ring-outer"></div>
+      <div class="ring ring-mid"></div>
+      <div class="ring ring-inner"></div>
+      <div class="ring-center">
+        <i class="fas fa-bolt"></i>
+        <span>LIVE</span>
+      </div>
+      <div class="phase-node node-1"><span>φ1</span></div>
+      <div class="phase-node node-2 active-node"><span>φ2</span></div>
+      <div class="phase-node node-3"><span>φ3</span></div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Overview</span>
+      <h2>About the Project</h2>
+      <p>Understanding the problem and how our solution addresses it</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card glass problem-card">
+        <div class="about-icon"><i class="fas fa-triangle-exclamation"></i></div>
+        <h3>The Problem</h3>
+        <ul class="about-list">
+          <li><i class="fas fa-circle-xmark"></i> 3-phase power systems suffer from <strong>voltage imbalance</strong> causing equipment damage</li>
+          <li><i class="fas fa-circle-xmark"></i> <strong>Manual phase switching</strong> is slow, error-prone, and hazardous</li>
+          <li><i class="fas fa-circle-xmark"></i> No real-time visibility into per-phase power consumption</li>
+          <li><i class="fas fa-circle-xmark"></i> Phase failure goes undetected, disrupting industrial operations</li>
+        </ul>
+      </div>
+      <div class="about-card glass solution-card">
+        <div class="about-icon solution-icon"><i class="fas fa-circle-check"></i></div>
+        <h3>The Solution</h3>
+        <ul class="about-list">
+          <li><i class="fas fa-check-circle"></i> <strong>ESP32</strong> continuously reads voltage and current sensors</li>
+          <li><i class="fas fa-check-circle"></i> Real-time power calculation for all three phases simultaneously</li>
+          <li><i class="fas fa-check-circle"></i> Intelligent algorithm <strong>auto-selects the best phase</strong> via relay</li>
+          <li><i class="fas fa-check-circle"></i> OLED display + LEDs provide instant visual feedback</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section class="section section-alt" id="architecture">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Design</span>
+      <h2>System Architecture</h2>
+      <p>End-to-end data flow from sensors to output</p>
+    </div>
+    <div class="arch-flow">
+      <div class="arch-node glass" data-delay="0">
+        <div class="arch-icon"><i class="fas fa-plug"></i></div>
+        <div class="arch-label">3-Phase<br/>Power Input</div>
+        <div class="arch-sub">R · Y · B Lines</div>
+      </div>
+      <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="arch-node glass" data-delay="100">
+        <div class="arch-icon"><i class="fas fa-sensor"></i><i class="fas fa-wave-square"></i></div>
+        <div class="arch-label">Sensors</div>
+        <div class="arch-sub">Voltage + Current</div>
+      </div>
+      <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="arch-node glass esp-node" data-delay="200">
+        <div class="arch-icon"><i class="fas fa-microchip"></i></div>
+        <div class="arch-label">ESP32</div>
+        <div class="arch-sub">Processing + Logic</div>
+      </div>
+      <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="arch-node glass" data-delay="300">
+        <div class="arch-icon"><i class="fas fa-code-branch"></i></div>
+        <div class="arch-label">Phase Selection<br/>Algorithm</div>
+        <div class="arch-sub">Max Power Logic</div>
+      </div>
+      <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="arch-node glass output-node" data-delay="400">
+        <div class="arch-icon"><i class="fas fa-toggle-on"></i></div>
+        <div class="arch-label">Output</div>
+        <div class="arch-sub">Relay · OLED · LED</div>
+      </div>
+    </div>
+    <div class="arch-details">
+      <div class="arch-detail glass">
+        <i class="fas fa-bolt"></i>
+        <div><strong>Power Calculation</strong><p>P = V × I × cos(φ) computed per phase in real-time</p></div>
+      </div>
+      <div class="arch-detail glass">
+        <i class="fas fa-brain"></i>
+        <div><strong>Decision Logic</strong><p>Highest-power phase selected automatically via comparison</p></div>
+      </div>
+      <div class="arch-detail glass">
+        <i class="fas fa-wifi"></i>
+        <div><strong>IoT Ready</strong><p>ESP32 Wi-Fi module enables future cloud connectivity</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPONENTS -->
+<section class="section" id="components">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Hardware</span>
+      <h2>Components Used</h2>
+      <p>Key hardware elements that power the system</p>
+    </div>
+    <div class="components-grid">
+      <div class="comp-card glass">
+        <div class="comp-icon" style="--c:#00d4ff"><i class="fas fa-microchip"></i></div>
+        <h4>ESP32</h4>
+        <p class="comp-desc">Dual-core 240MHz microcontroller with built-in Wi-Fi &amp; Bluetooth</p>
+        <span class="comp-purpose">Core Processing Unit</span>
+      </div>
+      <div class="comp-card glass">
+        <div class="comp-icon" style="--c:#ff6b35"><i class="fas fa-gauge-high"></i></div>
+        <h4>Voltage Sensors</h4>
+        <p class="comp-desc">ZMPT101B AC voltage sensors — one per phase for accurate measurement</p>
+        <span class="comp-purpose">Phase Voltage Reading</span>
+      </div>
+      <div class="comp-card glass">
+        <div class="comp-icon" style="--c:#7c3aed"><i class="fas fa-wave-square"></i></div>
+        <h4>Current Sensors</h4>
+        <p class="comp-desc">ACS712 Hall-effect sensors for non-invasive current measurement</p>
+        <span class="comp-purpose">Load Current Sensing</span>
+      </div>
+      <div class="comp-card glass">
+        <div class="comp-icon" style="--c:#10b981"><i class="fas fa-display"></i></div>
+        <h4>OLED Display</h4>
+        <p class="comp-desc">0.96" SSD1306 128×64 OLED for live power readings and active phase</p>
+        <span class="comp-purpose">Visual Output</span>
+      </div>
+      <div class="comp-card glass">
+        <div class="comp-icon" style="--c:#f59e0b"><i class="fas fa-toggle-on"></i></div>
+        <h4>Relay Module</h4>
+        <p class="comp-desc">3-channel relay for automatically connecting the selected phase to load</p>
+        <span class="comp-purpose">Phase Switching</span>
+      </div>
+      <div class="comp-card glass">
+        <div class="comp-icon" style="--c:#ef4444"><i class="fas fa-circle"></i></div>
+        <h4>LEDs</h4>
+        <p class="comp-desc">Tri-color indicator LEDs — one per phase to show active/inactive state</p>
+        <span class="comp-purpose">Status Indicator</span>
+      </div>
+      <div class="comp-card glass">
+        <div class="comp-icon" style="--c:#06b6d4"><i class="fas fa-car-battery"></i></div>
+        <h4>Power Supply</h4>
+        <p class="comp-desc">AC-DC 5V regulated module powering the ESP32 and peripheral circuits</p>
+        <span class="comp-purpose">System Power</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKING PRINCIPLE -->
+<section class="section section-alt" id="working">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">How It Works</span>
+      <h2>Working Principle</h2>
+      <p>Step-by-step operation of the smart phase selector</p>
+    </div>
+    <div class="steps-container">
+      <div class="step-item">
+        <div class="step-num">01</div>
+        <div class="step-card glass">
+          <i class="fas fa-wave-square step-icon"></i>
+          <h4>Read Voltage &amp; Current</h4>
+          <p>ESP32 ADC reads analog outputs from ZMPT101B voltage sensors and ACS712 current sensors for all three phases simultaneously.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">02</div>
+        <div class="step-card glass">
+          <i class="fas fa-calculator step-icon"></i>
+          <h4>Calculate Power per Phase</h4>
+          <p>Active power is computed using P = V × I × PF for each phase, converting raw ADC values via calibration constants.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">03</div>
+        <div class="step-card glass">
+          <i class="fas fa-scale-balanced step-icon"></i>
+          <h4>Compare Phase Values</h4>
+          <p>The firmware compares power levels across all three phases to identify which phase carries the maximum load.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">04</div>
+        <div class="step-card glass">
+          <i class="fas fa-brain step-icon"></i>
+          <h4>Select Optimal Phase</h4>
+          <p>The phase with highest available power is designated as the active phase through the selection algorithm.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">05</div>
+        <div class="step-card glass">
+          <i class="fas fa-toggle-on step-icon"></i>
+          <h4>Activate Relay</h4>
+          <p>The corresponding relay channel energizes, routing the selected phase to the output load while disabling others.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">06</div>
+        <div class="step-card glass">
+          <i class="fas fa-display step-icon"></i>
+          <h4>Display Output</h4>
+          <p>OLED shows all three phase power values and the active phase. Indicator LEDs confirm phase selection visually.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE OUTPUT -->
+<section class="section" id="output">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Live Demo</span>
+      <h2>Sample System Output</h2>
+      <p>Actual data captured from the hardware prototype</p>
+    </div>
+
+    <div class="output-summary">
+      <div class="summary-card glass">
+        <i class="fas fa-bolt"></i>
+        <div>
+          <span class="summary-val">221.7 W</span>
+          <span class="summary-lbl">Total Power</span>
+        </div>
+      </div>
+      <div class="summary-card glass">
+        <i class="fas fa-chart-bar"></i>
+        <div>
+          <span class="summary-val">73.9 W</span>
+          <span class="summary-lbl">Average Power</span>
+        </div>
+      </div>
+      <div class="summary-card glass active-summary">
+        <i class="fas fa-star"></i>
+        <div>
+          <span class="summary-val">Phase 2</span>
+          <span class="summary-lbl">Active Phase</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-cards">
+      <div class="phase-card glass">
+        <div class="phase-header">
+          <div class="phase-dot dot-1"></div>
+          <span class="phase-name">Phase 1</span>
+          <span class="phase-badge">R-Line</span>
+        </div>
+        <div class="phase-power">57.7 <span>W</span></div>
+        <div class="phase-bar-wrap">
+          <div class="phase-bar" style="--w:26%; --clr:#00d4ff"></div>
+        </div>
+        <div class="phase-meta">
+          <span><i class="fas fa-plug"></i> Active</span>
+          <span>26% of total</span>
+        </div>
+      </div>
+
+      <div class="phase-card glass active-phase">
+        <div class="phase-active-badge"><i class="fas fa-star"></i> SELECTED</div>
+        <div class="phase-header">
+          <div class="phase-dot dot-2"></div>
+          <span class="phase-name">Phase 2</span>
+          <span class="phase-badge">Y-Line</span>
+        </div>
+        <div class="phase-power">164.0 <span>W</span></div>
+        <div class="phase-bar-wrap">
+          <div class="phase-bar" style="--w:74%; --clr:#f59e0b"></div>
+        </div>
+        <div class="phase-meta">
+          <span><i class="fas fa-bolt"></i> Dominant</span>
+          <span>74% of total</span>
+        </div>
+      </div>
+
+      <div class="phase-card glass phase-dead">
+        <div class="phase-header">
+          <div class="phase-dot dot-3"></div>
+          <span class="phase-name">Phase 3</span>
+          <span class="phase-badge">B-Line</span>
+        </div>
+        <div class="phase-power">0.0 <span>W</span></div>
+        <div class="phase-bar-wrap">
+          <div class="phase-bar" style="--w:0%; --clr:#ef4444"></div>
+        </div>
+        <div class="phase-meta">
+          <span><i class="fas fa-circle-xmark"></i> No Load</span>
+          <span>0% of total</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="oled-preview glass">
+      <div class="oled-screen">
+        <div class="oled-header">POWER MONITOR v1.0</div>
+        <div class="oled-line">PH1: <span class="oled-val"> 57.7 W</span></div>
+        <div class="oled-line">PH2: <span class="oled-val oled-active">164.0 W</span></div>
+        <div class="oled-line">PH3: <span class="oled-val">  0.0 W</span></div>
+        <div class="oled-line">-------------------</div>
+        <div class="oled-line">ACTIVE: <span class="oled-active">PHASE 2</span></div>
+        <div class="oled-line oled-blink">RELAY: ON  LED: Y</div>
+      </div>
+      <p class="oled-caption">OLED Display Simulation — 128×64 SSD1306</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES & ADVANTAGES -->
+<section class="section section-alt" id="features">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Capabilities</span>
+      <h2>Features &amp; Advantages</h2>
+      <p>What makes this system stand out</p>
+    </div>
+    <div class="feat-adv-grid">
+      <div class="fa-col">
+        <h3 class="fa-title"><i class="fas fa-star"></i> Key Features</h3>
+        <div class="feat-list">
+          <div class="feat-item glass"><i class="fas fa-rotate"></i><div><strong>Automatic Phase Selection</strong><p>No human intervention needed for switching</p></div></div>
+          <div class="feat-item glass"><i class="fas fa-chart-line"></i><div><strong>Real-Time Monitoring</strong><p>Continuous power tracking every cycle</p></div></div>
+          <div class="feat-item glass"><i class="fas fa-leaf"></i><div><strong>Energy Efficiency</strong><p>Always connects the most optimal phase</p></div></div>
+          <div class="feat-item glass"><i class="fas fa-scale-balanced"></i><div><strong>Smart Load Balancing</strong><p>Prevents overloading of a single phase</p></div></div>
+          <div class="feat-item glass"><i class="fas fa-wifi"></i><div><strong>IoT Ready Architecture</strong><p>ESP32 Wi-Fi enables cloud integration</p></div></div>
+        </div>
+      </div>
+      <div class="fa-col">
+        <h3 class="fa-title"><i class="fas fa-trophy"></i> Advantages</h3>
+        <div class="feat-list">
+          <div class="feat-item glass"><i class="fas fa-user-minus"></i><div><strong>Reduces Manual Intervention</strong><p>Fully automated switching eliminates human error</p></div></div>
+          <div class="feat-item glass"><i class="fas fa-shield-halved"></i><div><strong>Prevents Overload</strong><p>Intelligent routing protects connected equipment</p></div></div>
+          <div class="feat-item glass"><i class="fas fa-arrow-trend-up"></i><div><strong>Improves Efficiency</strong><p>Optimal phase usage reduces power waste</p></div></div>
+          <div class="feat-item glass"><i class="fas fa-industry"></i><div><strong>Industrial Grade</strong><p>Robust design suitable for heavy-duty environments</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section class="section" id="applications">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Use Cases</span>
+      <h2>Applications</h2>
+      <p>Where this technology makes the biggest impact</p>
+    </div>
+    <div class="app-grid">
+      <div class="app-card glass">
+        <div class="app-icon"><i class="fas fa-industry"></i></div>
+        <h4>Industries</h4>
+        <p>Manufacturing plants, factories, and heavy machinery environments requiring uninterrupted 3-phase supply.</p>
+      </div>
+      <div class="app-card glass">
+        <div class="app-icon"><i class="fas fa-house-signal"></i></div>
+        <h4>Smart Homes</h4>
+        <p>Residential buildings with 3-phase connections seeking automated energy management.</p>
+      </div>
+      <div class="app-card glass">
+        <div class="app-icon"><i class="fas fa-network-wired"></i></div>
+        <h4>Power Distribution</h4>
+        <p>Substations and distribution boards requiring intelligent phase load management.</p>
+      </div>
+      <div class="app-card glass">
+        <div class="app-icon"><i class="fas fa-solar-panel"></i></div>
+        <h4>Renewable Energy</h4>
+        <p>Solar and wind installations with variable phase outputs needing smart routing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE SCOPE -->
+<section class="section section-alt" id="future">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Roadmap</span>
+      <h2>Future Scope</h2>
+      <p>The next evolution of this system</p>
+    </div>
+    <div class="future-grid">
+      <div class="future-card glass">
+        <div class="future-num">01</div>
+        <i class="fas fa-robot"></i>
+        <h4>AI Load Prediction</h4>
+        <p>Machine learning models trained on historical data to predict load and pre-switch phases proactively.</p>
+      </div>
+      <div class="future-card glass">
+        <div class="future-num">02</div>
+        <i class="fas fa-mobile-screen"></i>
+        <h4>Mobile App Integration</h4>
+        <p>Companion Flutter/React Native app for monitoring and control from anywhere.</p>
+      </div>
+      <div class="future-card glass">
+        <div class="future-num">03</div>
+        <i class="fas fa-sliders"></i>
+        <h4>Remote Control System</h4>
+        <p>OTA firmware updates and remote relay control via MQTT / WebSocket dashboard.</p>
+      </div>
+      <div class="future-card glass">
+        <div class="future-num">04</div>
+        <i class="fas fa-cloud"></i>
+        <h4>Cloud Analytics</h4>
+        <p>Firebase / AWS IoT Core integration for long-term data storage and pattern analytics.</p>
+      </div>
+      <div class="future-card glass">
+        <div class="future-num">05</div>
+        <i class="fas fa-tower-broadcast"></i>
+        <h4>Smart Grid Integration</h4>
+        <p>Bi-directional communication with utility smart grids for demand-response programs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">Visual</span>
+      <h2>Project Gallery</h2>
+      <p>Hardware setup and system visuals</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-card glass">
+        <div class="gallery-placeholder circuit">
+          <i class="fas fa-diagram-project"></i>
+          <div class="gallery-circuit-lines">
+            <div class="gc-line"></div><div class="gc-line"></div><div class="gc-line"></div>
+          </div>
+        </div>
+        <div class="gallery-info">
+          <h4>Circuit Diagram</h4>
+          <p>ESP32 connections with ZMPT101B, ACS712, relays, and OLED display</p>
+        </div>
+      </div>
+      <div class="gallery-card glass">
+        <div class="gallery-placeholder hardware">
+          <i class="fas fa-server"></i>
+          <div class="hw-dots"></div>
+        </div>
+        <div class="gallery-info">
+          <h4>Hardware Setup</h4>
+          <p>Assembled PCB with ESP32, sensor array, and relay module on breadboard</p>
+        </div>
+      </div>
+      <div class="gallery-card glass">
+        <div class="gallery-placeholder oled-demo">
+          <div class="mini-oled">
+            <div>POWER MONITOR</div>
+            <div>PH1: 57.7W</div>
+            <div class="mo-active">PH2:164.0W ✓</div>
+            <div>PH3:  0.0W</div>
+            <div>ACTIVE: PH2</div>
+          </div>
+        </div>
+        <div class="gallery-info">
+          <h4>OLED Display Output</h4>
+          <p>Live readings shown on 0.96" SSD1306 128×64 OLED screen</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-glow"></div>
+  <div class="container footer-inner">
+    <div class="footer-logo">
+      <i class="fas fa-bolt"></i>
+      <span>PowerSense<span class="accent">ESP</span></span>
+    </div>
+    <div class="footer-project">
+      <h4>Smart 3-Phase Power Monitoring &amp; Automatic Phase Selector using ESP32</h4>
+      <p>Final Year Engineering Project | Academic Showcase</p>
+    </div>
+    <div class="footer-info">
+      <div class="footer-detail"><i class="fas fa-user-graduate"></i><span>Student Project</span></div>
+      <div class="footer-detail"><i class="fas fa-microchip"></i><span>Electronics &amp; Communication Engineering (ECE)</span></div>
+      <div class="footer-detail"><i class="fas fa-building-columns"></i><span>Engineering College</span></div>
+      <div class="footer-detail"><i class="fas fa-calendar"></i><span>2025 – 2026</span></div>
+    </div>
+    <div class="footer-bottom">
+      <p>Built with <i class="fas fa-heart" style="color:#ef4444"></i> using ESP32 · HTML · CSS · JavaScript</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
